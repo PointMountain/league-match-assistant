@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.onnx binary
+*.wasm binary
+# 保留原版运行文件和字典的字节与空白。
+aram/public/recognition/vendor/* -text -whitespace

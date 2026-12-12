@@ -1,0 +1,25 @@
+{
+  "name": "league-match-assistant",
+  "version": "4.1.2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.22.0"
+  },
+  "scripts": {
+    "build": "npm test && node scripts/build.mjs",
+    "test": "node --test aram/tests/*.test.mjs tft/tests/*.test.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@tanstack/react-table": "^8.21.3",
+    "antd": "^6.7.3",
+    "pinyin-pro": "^3.29.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  }
+}

@@ -1,0 +1,34 @@
+本地中文卡名 OCR 资源归属
+
+PP-OCRv4 mobile 中文检测和识别模型由 PaddleOCR 发布。上游模型权重归百度及相应 PaddleOCR 权利人所有。RapidOCR 作者将其转换、打包为 ONNX 格式，转换脚本、配置和元数据归 RapidOCR 作者所有。这里按 Apache License 2.0 随附原制品，仅将文件名分别改为 det.onnx 和 rec.onnx。许可证副本在 vendor/Apache-2.0.txt。
+
+https://rapidai.github.io/RapidOCRDocs/latest/model_licenses/
+https://github.com/RapidAI/RapidOCR/blob/main/python/rapidocr/default_models.yaml
+https://github.com/PaddlePaddle/PaddleOCR
+
+vendor/det.onnx
+https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv4/det/ch_PP-OCRv4_det_mobile.onnx
+SHA-256 d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9
+
+vendor/rec.onnx
+https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv4/rec/ch_PP-OCRv4_rec_mobile.onnx
+SHA-256 48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b
+
+vendor/ppocr_keys_v1.txt 是 PaddleOCR 项目原版识别字典，内容与上述 rec.onnx 内嵌字典一致。
+Copyright (c) 2016 PaddlePaddle Authors. All Rights Reserved.
+Apache License 2.0，见 vendor/Apache-2.0.txt。
+https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.7/ppocr/utils/ppocr_keys_v1.txt
+SHA-256 28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7
+
+ONNX Runtime Web 1.22.0
+Copyright (c) Microsoft Corporation. All rights reserved.
+MIT License，见 vendor/ONNX-LICENSE.txt 及 vendor/ONNX-ThirdPartyNotices.txt。
+https://github.com/microsoft/onnxruntime/tree/v1.22.0
+https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.22.0.tgz
+npm integrity sha512-Ud/+EBo6mhuaQWt/OjaOk0iNWjXqJoeeMFr6xQEERZdIZH2OWpGzuujz7lfuOBjUa6TEE/sc4nb7Da5dNL34fg==
+包中 dist 目录下的原版运行文件随附在 vendor/ 内。
+ort.wasm.min.mjs
+ort-wasm-simd-threaded.mjs
+ort-wasm-simd-threaded.wasm
+
+以上链接仅用于核对来源。识别过程不访问外部站点，以上项目及权利人未对本助手提供背书。

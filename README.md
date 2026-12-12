@@ -1,44 +1,118 @@
-# 联盟对局助手 4.1.2
+# 联盟对局助手
 
-海克斯大乱斗与云顶之弈 S19 的静态双模式站点。网页免费访问，无需登录。源码和构建说明留在私有仓库，只有 `dist/` 用于公开托管。发布前请核对下方的权益说明。
+选卡倒计时只剩十秒：拿了这张海克斯，出装要不要跟着改？  
+云顶二阶段手里握着散件和经济符文：冲高难速九，还是转六级慢搜？
 
-## 构建和验证
+**联盟对局助手**（`4.1.2`）是一个免费、免登录、纯静态托管的双模式对局查询工具，覆盖**海克斯大乱斗**与**云顶之弈 S19**。打开网页即可手动查阅，也可在桌面浏览器按需开启纯本地窗口或截图识别——不装客户端，不连本机游戏服务。
 
-使用 Node.js `22.22.0` 和随附的 npm。首次安装从 npm 公共注册表按锁文件安装依赖。之后的构建和测试不需要联网、游戏客户端、额外下载或密钥。
+- **立即打开**：[在线首页](https://league-match-assistant.pages.dev/)
+- **海克斯大乱斗**：[英雄排行](https://league-match-assistant.pages.dev/#/heroes) · [亚索选卡与出装示例](https://league-match-assistant.pages.dev/#/hero/157)
+- **云顶之弈 S19**：[开局找阵容](https://league-match-assistant.pages.dev/tft/#/comps) · [「合奏十七（高难）」攻略示例](https://league-match-assistant.pages.dev/tft/#/comps/21)
+
+> 当前为离线数据快照（大乱斗国服 `V16.24`，装备沿用 `V16.23`；云顶 S19 `19.1C` 热补），并非实时战绩接口。
+
+---
+
+## 对局里怎么用
+
+### 海克斯大乱斗：选完海克斯，出装跟着动
+
+1. 在[英雄排行](https://league-match-assistant.pages.dev/#/heroes)用中文名、称号、英文名或拼音首字母找英雄（例如输入 `ys` 回车直达[亚索](https://league-match-assistant.pages.dev/#/hero/157)）。
+2. 点第 1–4 格填入已选海克斯；想比对本轮三选一或四选一时，点「添加候选 / 截图」，支持手动勾选、导入截图或 `Ctrl/Cmd + V` 粘贴截图做纯本地 OCR 识别。
+3. 选好卡片后，右侧出装会结合已选机制、已购装备（最多 6 格）与敌方类型同步调整；可一键撤销、切「精简版」或点「复制构筑」生成分享链接。
+
+**实机示例（亚索 +「屹立不倒」）**：亚索默认核心三件为实测方案「毁坏仪式 → 育恩塔尔荒野箭 → 死亡之舞」。在第 1 格选入「屹立不倒」后，页面按攻击特效联动规则把第三件替换为高亮的**破败王者之刃（已调整）**，同时在鞋子标出「狂战士胫甲（适配）」、后续备选标出「海妖杀手（联动）」。由于替换后的新组合没有对应原始三件套样本，页面直接标明**「规则推算 · 没有对应样本」**，不编造组合胜率。
+
+<p align="center">
+  <img src="docs/images/aram-yasuo-build.png" alt="海克斯大乱斗亚索页面：第 1 格选入屹立不倒后，核心三件由死亡之舞按规则推算替换为破败王者之刃并标明没有对应样本" width="880">
+</p>
+
+### 云顶之弈 S19：按开局查阵容、看阶段、排对照
+
+1. 在[开局找阵容](https://league-match-assistant.pages.dev/tft/#/comps)用空格组合关键词，或按弈子、装备与散件、羁绊与节奏、强化符文、神器与纹章多维筛选（支持拼音别名与「全部命中」）。当前收录 49 套可用阵容、261 个阶段运营与 224 组配装。
+2. 点进单套攻略可查起手硬前置、核心弈子、一键复制阵容码、分阶段升本搜牌、主 C / 主坦装备与合成散件，以及可放大核对的「站位与原图」。
+
+**实机示例（「合奏十七（高难）」运营与装备）**：[合奏十七（高难）](https://league-match-assistant.pages.dev/tft/#/comps/21) 顶部直接标明硬门槛（`需 2阶段3合奏、2~3经济`）与 6 张核心牌；左侧按 2 阶段、3-2、4-2、9 级启动与 10 级顺风拆出经济和换人节奏；右侧给出主 C 娑娜、主坦蕾欧娜的核心三件、散件配方与备选装。
+
+<p align="center">
+  <img src="docs/images/tft-ensemble-guide.png" alt="云顶之弈 S19 合奏十七（高难）攻略页：展示起手条件、六张核心弈子、2 阶段至 10 级阶段运营及娑娜和蕾欧娜装备与散件配方" width="880">
+</p>
+
+**实机示例（两套阵容并排对照）**：开局拿不准走高难速九还是低费追三时，在详情页顶部点「选择阵容对照」，就能把「合奏十七（高难）」与「护卫贾克斯」并排展开，一屏对比起手条件、主 C / 主坦核心装备和搜牌节奏，并支持一键交换视角。
+
+<p align="center">
+  <img src="docs/images/tft-comp-compare.png" alt="云顶之弈 S19 两套阵容对照界面：左侧合奏十七（高难）与右侧护卫贾克斯并排对比起手与上限、主 C 主坦装备及阶段搜牌" width="880">
+</p>
+
+### 手机与窄屏速查
+
+不想切出游戏窗口时，用手机或窄分屏打开同样清晰可读：四格海克斯卡槽、核心三件与榜单自动折叠为单列布局。
+
+<p align="center">
+  <img src="docs/images/aram-hero-mobile.png" alt="海克斯大乱斗亚索手机窄屏界面：单列展示四格海克斯卡槽、核心三件与海克斯排名表" width="300">
+</p>
+
+---
+
+## 数据口径、隐私与能力边界
+
+使用前请了解以下明确边界：
+
+- **数据版本与非实时快照**：大乱斗英雄与海克斯来自国服常规模式 `V16.24` 快照（截至 `2026-12-11`），装备与三件套沿用 `V16.23` 快照（截至 `2026-12-08`），不是全服实时接口，也不覆盖全部对局。云顶按 S19 `19.1C` 热补快照（`2026-12-12`）展示，反映快照时的攻略观点与国际站参考，不代表实时环境、国服全服统计或官方评级，也不适用于金铲铲。
+- **实测样本与规则推断严格区分**：大乱斗三件套只有在存在原始统计样本时才展示胜率与场次；联动替换得出的方案会标明「规则推算 · 没有对应样本」。适配分（满分 100）仅用于候选排序，统计关联不代表因果；少于 3,000 场的样本标 `*` 提示谨慎参考。云顶未核实档位标「待核」，近义神器/纹章线索标「近似待核」，阵容码含替换位且未在游戏客户端逐一实测导入。
+- **静态版无本机游戏服务**：本站是纯前端静态站点，无需安装客户端，也不包含或连接本机游戏服务与客户端接口（不读取游戏进程、内存、账号或 Live Client Data）。
+- **窗口识别默认关闭、主动授权且可见聊天**：大乱斗右上角「对局助手」默认关闭，仅在你主动点击「选择游戏窗口开始」并通过浏览器 `getDisplayMedia` 手动选中窗口后才会运行，不接收音频。**授权后网页能看到所选窗口的完整画面（包括窗口内的聊天内容）**，请只共享《英雄联盟》游戏窗口并避开私人信息。
+- **本机内存处理与随时停止**：窗口抽帧与候选框粘贴/导入截图均在浏览器内存中通过同源图标匹配与本地 PaddleOCR（ONNX Runtime Web）处理，不录屏、不保存画面、不上传图像（托管方仍可见访问 IP 与请求的静态资源路径）。随时可点击页面顶部、运行条或弹窗内的**「停止共享」**，或点击浏览器自带的停止共享条退出；切换页面、切换模式或关闭游戏窗口也会立即停止并释放视频轨道与 Worker 内存（仅关闭设置弹窗或按 `Esc` 会保持识别）。
+- **全程可手动回退**：移动端或不支持窗口共享的浏览器可全程手动选卡，或在候选框导入/粘贴截图本地识别。开启窗口识别时，遇到冲突、低置信度、共用图标或漏识绝不覆盖你的手动选择，统一交由核对条确认或忽略，所有自动更新都可一键撤销。
+- **存档按域名隔离**：收藏、最近英雄、选卡与已购记录仅存放在当前浏览器的 `localStorage`，本机预览地址与线上站点按协议、域名、端口隔离，不会自动同步。「复制构筑」生成的分享链接会包含你选中的构筑信息。
+
+---
+
+## 本地运行、验证与构建
+
+环境要求：Node.js `22.22.0`（见 `.node-version`）与随附 npm。首次 `npm ci` 从 npm 公共注册表按锁文件安装依赖；之后的测试、构建与预览不需要联网、游戏客户端、额外下载或任何密钥。
 
 ```sh
 npm ci
+npm test
 npm run build
 npm run preview
 ```
 
-根构建先运行 `npm test`，再分别编译 `aram/` 和 `tft/`，检查发布文件、图片引用、模型摘要、WASM 与 Pages 体积限制。预览只监听临时回环端口，模拟本项目使用的目录重定向和响应头。请用它输出的 HTTP 地址打开。退出用 Ctrl+C。
+- `npm test`：运行 `aram/tests/*.test.mjs` 与 `tft/tests/*.test.mjs` 单元测试。
+- `npm run build`：先执行 `npm test`，再分别编译 `aram/`（输出至 `dist/`）与 `tft/`（输出至 `dist/tft/`），生成本地识别图标包 `dist/recognition/icons.json` 与依赖许可全文 `dist/licenses.txt`，并由 `scripts/check.mjs` 校验发布清单、图片引用、模型 SHA-256、WASM 合法性、隐私规则与 Pages 体积限制。文档配图位于 `docs/images/`，不会进入 `dist/`。
+- `npm run preview`：仅监听 `127.0.0.1` 临时回环端口，模拟线上目录重定向（`/index.html` → `/`、`/tft` 与 `/tft/index.html` → `/tft/`）、`404.html` 与 `_headers`。按终端输出的地址打开，`Ctrl+C` 退出。
 
-## Cloudflare Pages
+---
 
-通过 [GitHub 原生集成](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) 连接本仓库。维持仓库私有，只给集成所需的仓库访问权。无需另建 Actions、Functions、数据库或部署密钥。
+## 从 `main` 发布 Cloudflare Pages
+
+本公开仓库通过 [Cloudflare Pages GitHub 原生集成](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) 从 `main` 自动构建发布，仅授予集成所需的仓库访问权，无需另建 GitHub Actions、Functions、数据库或部署密钥。
 
 | 设置 | 值 |
 | --- | --- |
 | 生产分支 | `main` |
-| 框架预设 | None |
+| 框架预设 | `None` |
 | 根目录 | 留空（仓库根） |
 | 构建命令 | `npm run build` |
 | 输出目录 | `dist` |
-| 构建环境 | v3，保留自动安装依赖，由 `.node-version` 指定 Node.js 22.22.0 |
+| 构建环境 | v3，保留自动安装依赖，由 `.node-version` 指定 Node.js `22.22.0` |
 
-挂载在 HTTPS 域名的根路径。两套应用分别使用根目录与 `/tft/` 下的入口，站内路径保留在 hash。Pages 会把 `/tft/index.html` 规范化到 `/tft/`，不要增加全站回退或反向重定向。根 `404.html` 避免资源缺失时误返回首页。带内容哈希的脚本和样式长期缓存，入口、统计和模型重新验证。保持 `_headers` 生效，避免另加整站缓存或脚本注入。
+部署与更新注意事项：
 
-更新时替换两端 `public/` 内对应的已脱敏 JSON 与引用图片，复核署名、日期、版本和测试断言。运行构建，检查暂存清单，再将通过验收的提交推送到生产分支。接入后，生产分支推送会触发部署。上线后核对提交号，实际打开下列链接并刷新，检查控制台和资源响应。
+- **双入口与响应头**：挂载在 HTTPS 域名的根路径，两套应用分别位于 `/` 与 `/tft/`，站内路径保留在 hash。Pages 会把 `/tft/index.html` 规范化为 `/tft/`，不要添加全站回退或反向重定向；保留根 `404.html` 与 `_headers`（带内容哈希的脚本与样式长期缓存，入口、数据与模型重新验证），避免整站强制缓存或脚本注入。
+- **跳过纯文档重建**：仅修改 `README.md` 或文档配图时，可在提交消息开头加上 `[CF-Pages-Skip]`，避免触发不必要的生产重建。
+- **数据更新与上线核验**：更新数据时替换两端 `public/` 中已脱敏的 JSON 与引用图片，复核署名、日期、版本与测试断言，本地运行 `npm run build` 并检查暂存清单后再推送到 `main`。上线后核对部署提交号并实测刷新：
+  - `/#/heroes` 与 `/#/hero/157`：选卡、出装推算、切换模式及返回最近英雄。
+  - `/tft/#/comps`、`/tft/#/comps/21` 及旧路径 `/tft/index.html#/comps/21`：阵容筛选、攻略详情与并排对照。
+  - 在安全上下文（HTTPS 或 `localhost`）用合成窗口与自制测试图核验截图/窗口识别、拒绝授权、停止共享及切换模式；确认同源模块 Worker 为 JavaScript 类型、WASM 响应为 `application/wasm`。
 
-- `/#/heroes` 与 `/#/hero/157` 可选卡、查出装、切换模式及返回最近英雄。
-- `/tft/#/comps`、`/tft/#/comps/21` 与旧链接 `/tft/index.html#/comps/21` 应进入相应列表或详情。当前有 49 套可用阵容、261 个阶段和 224 组配装。
-- 在安全上下文用合成窗口和自制测试图核验截图识别、拒绝授权、停止共享及切换模式。模型由同源模块 Worker 执行。WASM 应为 `application/wasm`，模块应为 JavaScript 类型。
+---
 
-## 数据、隐私与权益
+## 许可、第三方署名与非背书声明
 
-- 页面只读取本站静态资源。关闭共享后不再处理视频。选择窗口时能看到整个获准共享的窗口，请避开私人信息。音频、账号和客户端接口不参与识别。截图和视频帧在浏览器内存处理，不上传。托管服务仍可见访问 IP 和所请求的静态资源路径。站点收藏、最近记录和选卡存放在该浏览器内，本机与线上按协议、域名、端口隔离，不互相同步。分享链接可包含你选中的构筑。
-- 英雄、强化与出装样本来自 [czgreat / AramHex](https://github.com/czgreat/aramhex-data)，按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 作非商业使用。本站换算比例、分拆样本、关联图标并计算差值和规则分。分轮、双卡与装备关联另据 [Veyra Assist 公开聚合数字](https://veyra-assist.com/#/heroes)，仅含整理后的数值与编号，未确认单独的再分发许可。
-- 云顶资料按 19.1C 快照展示。资料参考 Data Dragon、国服游戏资料、LUM.GG、OP.GG 和 DataTFT。攻略与配图权利归各自作者。版本、地区、评级口径与样本限制见页面「数据说明」。保留作者权益，公开前由站点负责人核对相关再使用权限。
-- 游戏资料与美术经 [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) 与 [CommunityDragon](https://www.communitydragon.org/) 等整理，归 Riot Games 等权利人所有。本项目为非商业玩家作品，未获 Riot Games 或腾讯背书。请按 [Riot 开发者政策](https://developer.riotgames.com/policies/general) 核实产品登记、审核及适用范围，并遵守[玩家作品政策](https://www.riotgames.com/en/legal)。
-- [本地识别资源说明](aram/public/recognition/NOTICE.txt) 包含 PaddleOCR、RapidOCR、ONNX Runtime Web 的归属、许可证、模型摘要及核对链接。前端开源依赖许可随构建输出到 `/licenses.txt`。
+- **仓库与素材授权边界**：本仓库公开用于代码查阅、本地复现构建与静态托管，**不附带统一的开源再分发许可证**。仓内包含的第三方统计数据、游戏美术、攻略配图与识别模型仍受各自权利人及原许可条款约束，公开仓库不代表其中全部素材可自由再发行或商用。
+- **海克斯大乱斗数据来源**：英雄、强化与出装样本来自 [czgreat / AramHex](https://github.com/czgreat/aramhex-data)，按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 作非商业使用；本站换算比例、分拆样本、关联图标并计算差值与规则分。分轮、双卡与装备关联另据 [Veyra Assist 公开聚合数字](https://veyra-assist.com/#/heroes)，仅含整理后的数值与编号，未确认单独的再分发许可，不适用上述 CC 许可。
+- **云顶之弈资料来源**：按 `19.1C` 热补快照整理，参考 Data Dragon、国服游戏资料、LUM.GG、OP.GG 与 DataTFT。攻略内容与配图权利归各自作者所有；版本、地区、评级口径与样本限制见站内「数据说明」。如需再使用，请向原权利人核对权限。
+- **Riot Games 权利与非背书**：游戏资料与美术经 [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) 与 [CommunityDragon](https://www.communitydragon.org/) 等整理，归 Riot Games 等权利人所有。本项目为非商业玩家作品，未获 Riot Games 或腾讯背书。请按 [Riot 开发者政策](https://developer.riotgames.com/policies/general) 核实产品登记、审核及适用范围，并遵守[玩家作品政策](https://www.riotgames.com/en/legal)。
+- **本地识别与前端依赖归属**：[本地识别资源说明](aram/public/recognition/NOTICE.txt) 包含 PaddleOCR、RapidOCR、ONNX Runtime Web 的归属、许可证（Apache-2.0 / MIT）、模型 SHA-256 摘要及核对链接。前端开源依赖许可全文随构建输出至 `/licenses.txt`。

@@ -5,9 +5,9 @@
 
 **联盟对局助手**（`4.1.2`）是一个免费、免登录、纯静态托管的双模式对局查询工具，覆盖**海克斯大乱斗**与**云顶之弈 S19**。打开网页即可手动查阅，也可在桌面浏览器按需开启纯本地窗口或截图识别——不装客户端，不连本机游戏服务。
 
-- **立即打开**：[在线首页](https://league-match-assistant.pages.dev/)
-- **海克斯大乱斗**：[英雄排行](https://league-match-assistant.pages.dev/#/heroes) · [亚索选卡与出装示例](https://league-match-assistant.pages.dev/#/hero/157)
-- **云顶之弈 S19**：[开局找阵容](https://league-match-assistant.pages.dev/tft/#/comps) · [「合奏十七（高难）」攻略示例](https://league-match-assistant.pages.dev/tft/#/comps/21)
+- **立即打开**：[在线首页](https://lol.phoebechubby.com/)
+- **海克斯大乱斗**：[英雄排行](https://lol.phoebechubby.com/#/heroes) · [亚索选卡与出装示例](https://lol.phoebechubby.com/#/hero/157)
+- **云顶之弈 S19**：[开局找阵容](https://lol.phoebechubby.com/tft/#/comps) · [「合奏十七（高难）」攻略示例](https://lol.phoebechubby.com/tft/#/comps/21)
 
 > 当前为离线数据快照（大乱斗国服 `V16.24`，装备沿用 `V16.23`；云顶 S19 `19.1C` 热补），并非实时战绩接口。
 
@@ -17,7 +17,7 @@
 
 ### 海克斯大乱斗：选完海克斯，出装跟着动
 
-1. 在[英雄排行](https://league-match-assistant.pages.dev/#/heroes)用中文名、称号、英文名或拼音首字母找英雄（例如输入 `ys` 回车直达[亚索](https://league-match-assistant.pages.dev/#/hero/157)）。
+1. 在[英雄排行](https://lol.phoebechubby.com/#/heroes)用中文名、称号、英文名或拼音首字母找英雄（例如输入 `ys` 回车直达[亚索](https://lol.phoebechubby.com/#/hero/157)）。
 2. 点第 1–4 格填入已选海克斯；想比对本轮三选一或四选一时，点「添加候选 / 截图」，支持手动勾选、导入截图或 `Ctrl/Cmd + V` 粘贴截图做纯本地 OCR 识别。
 3. 选好卡片后，右侧出装会结合已选机制、已购装备（最多 6 格）与敌方类型同步调整；可一键撤销、切「精简版」或点「复制构筑」生成分享链接。
 
@@ -29,10 +29,10 @@
 
 ### 云顶之弈 S19：按开局查阵容、看阶段、排对照
 
-1. 在[开局找阵容](https://league-match-assistant.pages.dev/tft/#/comps)用空格组合关键词，或按弈子、装备与散件、羁绊与节奏、强化符文、神器与纹章多维筛选（支持拼音别名与「全部命中」）。当前收录 49 套可用阵容、261 个阶段运营与 224 组配装。
+1. 在[开局找阵容](https://lol.phoebechubby.com/tft/#/comps)用空格组合关键词，或按弈子、装备与散件、羁绊与节奏、强化符文、神器与纹章多维筛选（支持拼音别名与「全部命中」）。当前收录 49 套可用阵容、261 个阶段运营与 224 组配装。
 2. 点进单套攻略可查起手硬前置、核心弈子、一键复制阵容码、分阶段升本搜牌、主 C / 主坦装备与合成散件，以及可放大核对的「站位与原图」。
 
-**实机示例（「合奏十七（高难）」运营与装备）**：[合奏十七（高难）](https://league-match-assistant.pages.dev/tft/#/comps/21) 顶部直接标明硬门槛（`需 2阶段3合奏、2~3经济`）与 6 张核心牌；左侧按 2 阶段、3-2、4-2、9 级启动与 10 级顺风拆出经济和换人节奏；右侧给出主 C 娑娜、主坦蕾欧娜的核心三件、散件配方与备选装。
+**实机示例（「合奏十七（高难）」运营与装备）**：[合奏十七（高难）](https://lol.phoebechubby.com/tft/#/comps/21) 顶部直接标明硬门槛（`需 2阶段3合奏、2~3经济`）与 6 张核心牌；左侧按 2 阶段、3-2、4-2、9 级启动与 10 级顺风拆出经济和换人节奏；右侧给出主 C 娑娜、主坦蕾欧娜的核心三件、散件配方与备选装。
 
 <p align="center">
   <img src="docs/images/tft-ensemble-guide.png" alt="云顶之弈 S19 合奏十七（高难）攻略页：展示起手条件、六张核心弈子、2 阶段至 10 级阶段运营及娑娜和蕾欧娜装备与散件配方" width="880">
